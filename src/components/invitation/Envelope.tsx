@@ -19,6 +19,7 @@ export default function Envelope({
   const [hasStartedPlaying, setHasStartedPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const audioRef = useRef<HTMLAudioElement>(null);
 
   useEffect(() => {
     if (stage !== "playing" || hasStartedPlaying) return;
@@ -28,27 +29,52 @@ export default function Envelope({
 
   const handleSealClick = async () => {
     const video = videoRef.current;
+    const audio = audioRef.current;
     if (!video || stage !== "cover") return;
-    const isApple = /iPad|iPhone|iPod/i.test(navigator.userAgent);
-    video.muted = isApple;
-    setIsMuted(isApple);
-    const playPromise = video.play();
+
+    // 1. Opening video is completely muted
+    video.muted = true;
+
+    // 2. Start background song (Mangal Rang) on seal click
+    if (audio) {
+      audio.muted = false;
+      setIsMuted(false);
+      audio.play().catch((err) => {
+        console.warn("Audio autoplay blocked:", err);
+      });
+    }
+
     setStage("playing");
     try {
-      await playPromise;
+      await video.play();
     } catch {
-      video.muted = true;
-      setIsMuted(true);
-      try {
-        await video.play();
-      } catch {
-        setStage("invitation");
-      }
+      setStage("invitation");
+    }
+  };
+
+  const toggleSound = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    if (audio.paused) {
+      audio.play().catch(() => {});
+      audio.muted = false;
+      setIsMuted(false);
+    } else {
+      audio.muted = !audio.muted;
+      setIsMuted(audio.muted);
     }
   };
 
   return (
     <>
+      {/* Background Audio (Mangal Rang) - Plays continuously & loops */}
+      <audio ref={audioRef} loop preload="auto">
+        <source src="/audio/mangal-rang.mp3" type="audio/mpeg" />
+        <source src="/audio/mangal-rang.m4a" type="audio/mp4" />
+      </audio>
+
+      {/* Opening Envelope Stage with Wax Seal */}
       <section
         className={`opening-stage ${stage === "invitation" || (hasStartedPlaying && stage !== "cover") ? "opening-stage-hidden" : ""}`}
         aria-label="Open the wedding invitation"
@@ -75,8 +101,10 @@ export default function Envelope({
         )}
       </section>
 
+      {/* Opening Animation Video (Muted) */}
       <video
         ref={videoRef}
+        muted
         className={`opening-video ${hasStartedPlaying && stage === "playing" && !isFading ? "video-visible" : ""} ${isFading ? "video-fading" : ""}`}
         poster="/images/envelope/seal-cover.webp"
         playsInline
@@ -95,21 +123,16 @@ export default function Envelope({
         aria-hidden="true"
       >
         <source src="/images/envelope/opening-mobile.mp4" type="video/mp4" media="(max-width: 600px)" />
-        <source src="/images/envelope/opening-mobile.mp4" type="video/webm" />
+        <source src="/images/envelope/opening-browser.webm" type="video/webm" />
       </video>
 
-      {stage === "playing" && (
+      {/* Sound Toggle Button - Available during opening and throughout invitation scrolling */}
+      {(stage === "playing" || stage === "invitation") && (
         <button
           type="button"
           className="sound-toggle rounded-full border border-primary-foreground/50 bg-primary/40 text-primary-foreground hover:bg-primary/60 inline-flex items-center justify-center cursor-pointer transition-colors"
-          aria-label={isMuted ? "Unmute video" : "Mute video"}
-          onClick={() => {
-            const v = videoRef.current;
-            if (v) {
-              v.muted = !v.muted;
-              setIsMuted(v.muted);
-            }
-          }}
+          aria-label={isMuted ? "Unmute background music" : "Mute background music"}
+          onClick={toggleSound}
         >
           {isMuted ? <VolumeXIcon size={18} /> : <Volume2Icon size={18} />}
         </button>
@@ -117,4 +140,3 @@ export default function Envelope({
     </>
   );
 }
-
