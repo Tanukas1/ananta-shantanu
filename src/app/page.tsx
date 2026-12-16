@@ -3,10 +3,8 @@
 import React, { useState, useEffect } from "react";
 import Envelope from "@/components/invitation/Envelope";
 import InvitationCard from "@/components/invitation/InvitationCard";
-import ScratchDate from "@/components/invitation/ScratchDate";
 import Countdown from "@/components/sections/Countdown";
 import Venue from "@/components/sections/Venue";
-import Footer from "@/components/layout/Footer";
 import PageAnimations from "@/components/animations/PageAnimations";
 
 export default function Home() {
@@ -43,32 +41,46 @@ export default function Home() {
 
       {/* 2. Invitation Pages (Visible after envelope opening) */}
       <div className={`invitation-pages ${isFading || stage === "invitation" ? "pages-visible" : ""}`}>
-        {/* Page 1: Couple names, Ganesh shloka, save the date, scratch hearts, countdown, itinerary */}
+        {/* Page 1: Couple names, Ganesh shloka, save the date, countdown, itinerary */}
         <section
           className="invitation-art-page first-art-page"
           aria-label="Wedding invitation, save the date, countdown, and schedule"
         >
           <InvitationCard
             src="/images/invitation/invitation-one-hq.webp"
-            alt="Wedding invitation for Ritesh and Reet; save the date and schedule of events for 8 and 9 December"
+            alt="Wedding invitation for Ananta and Shantanu; save the date and schedule of events for 1 and 2 February 2027"
             boundaries={[0, 35, 49, 61, 79, 100]}
           />
-          <ScratchDate />
           <Countdown />
         </section>
 
-        {/* Page 2: Venue details, map link, wardrobe planner, and closing family note */}
+        {/* Page 2: Venue details, map link, and wardrobe planner */}
         <section
           className="invitation-art-page second-art-page"
-          aria-label="Venue, wardrobe planner, and closing message"
+          aria-label="Venue and wardrobe planner"
         >
           <InvitationCard
             src="/images/invitation/invitation-two-hq.webp"
-            alt="Hotel G R International, Nagmatiya, Gaya, with wardrobe suggestions for Haldi, Sangeet, and Wedding"
-            boundaries={[0, 26, 43, 62, 78, 100]}
+            alt="Vetiver Grand, Katni-Rewa Highway Road, Jabalpur, with wardrobe suggestions for Carnival Haldi, Sangeet, and Wedding"
+            boundaries={[0, 28, 54, 78, 100]}
+            width={1056}
+            height={3903}
           />
           <Venue />
-          <Footer />
+        </section>
+
+        {/* Page 3: Family invitation list, welcoming note, and closing message */}
+        <section
+          className="invitation-art-page last-art-page"
+          aria-label="Invited by, welcoming families, and closing note"
+        >
+          <InvitationCard
+            src="/images/invitation/Last%20Page.webp"
+            alt="Cordially invited by, welcoming you, awaiting your gracious presence, and warm wishes from the Pandey and Gupta families"
+            boundaries={[0, 29, 56, 100]}
+            width={765}
+            height={1360}
+          />
         </section>
       </div>
 

@@ -4,9 +4,17 @@ interface InvitationCardProps {
   src: string;
   alt: string;
   boundaries: number[];
+  width?: number;
+  height?: number;
 }
 
-export default function InvitationCard({ src, alt, boundaries }: InvitationCardProps) {
+export default function InvitationCard({
+  src,
+  alt,
+  boundaries,
+  width = 1860,
+  height = 8454,
+}: InvitationCardProps) {
   return (
     <>
       {boundaries.slice(0, -1).map((r, i) => {
@@ -22,8 +30,8 @@ export default function InvitationCard({ src, alt, boundaries }: InvitationCardP
               className="page-art"
               src={src}
               alt={i === 0 ? alt : ""}
-              width={1860}
-              height={8454}
+              width={width}
+              height={height}
               loading={i === 0 ? "eager" : "lazy"}
               style={{
                 top: `${(-r / (a - r)) * 100}%`,

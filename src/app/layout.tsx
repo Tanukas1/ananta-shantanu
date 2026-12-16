@@ -3,18 +3,18 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://riteshreet.lovable.app"),
-  title: "Sonali & Aniket | Wedding Invitation",
-  description: "Join Sonali & Aniket to celebrate their wedding on 9 December 2026 at G R International, Nagmatiya, Gaya.",
+  title: "Ananta & Shantanu | Wedding Invitation",
+  description: "Join Ananta & Shantanu to celebrate their wedding on 1 & 2 February 2027 at Vetiver Grand, Jabalpur.",
   openGraph: {
-    title: "Sonali & Aniket | Wedding Invitation",
-    description: "A celebration of love in Gaya, 9 December 2026.",
+    title: "Ananta & Shantanu | Wedding Invitation",
+    description: "A celebration of love in Jabalpur, 1 & 2 February 2027.",
     type: "website",
     images: ["/images/og-image.png"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sonali & Aniket | Wedding Invitation",
-    description: "Join Sonali & Aniket to celebrate their wedding on 9 December 2026 at G R International, Nagmatiya, Gaya.",
+    title: "Ananta & Shantanu | Wedding Invitation",
+    description: "Join Ananta & Shantanu to celebrate their wedding on 1 & 2 February 2027 at Vetiver Grand, Jabalpur.",
     images: ["/images/og-image.png"],
   },
   icons: {
@@ -39,6 +39,7 @@ export default function RootLayout({
         <link rel="preload" as="image" href="/images/envelope/seal-cover.webp" />
         <link rel="preload" as="image" href="/images/invitation/invitation-one-hq.webp" />
         <link rel="preload" as="image" href="/images/invitation/invitation-two-hq.webp" />
+        <link rel="preload" as="image" href="/images/invitation/Last%20Page.webp" />
       </head>
       <body>{children}</body>
     </html>
