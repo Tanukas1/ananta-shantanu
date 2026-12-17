@@ -122,8 +122,7 @@ export default function Envelope({
         onEnded={() => setStage("invitation")}
         aria-hidden="true"
       >
-        <source src="/images/envelope/opening-mobile.mp4" type="video/mp4" media="(max-width: 600px)" />
-        <source src="/images/envelope/opening-browser.webm" type="video/webm" />
+        <source src="/images/envelope/opening-mobile.mp4" type="video/mp4" />
       </video>
 
       {/* Sound Toggle Button - Available during opening and throughout invitation scrolling */}
