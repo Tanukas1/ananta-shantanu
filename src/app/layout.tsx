@@ -39,7 +39,7 @@ export default function RootLayout({
         <link rel="preload" as="image" href="/images/envelope/seal-cover.webp" />
         <link rel="preload" as="image" href="/images/invitation/invitation-one-hq.webp" />
         <link rel="preload" as="image" href="/images/invitation/invitation-two-hq.webp" />
-        <link rel="preload" as="image" href="/images/invitation/Last%20Page.webp" />
+        <link rel="preload" as="image" href="/images/invitation/last-page.webp" />
       </head>
       <body>{children}</body>
     </html>

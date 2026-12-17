@@ -91,3 +91,24 @@ export function VolumeXIcon({ size = 18, className }: IconProps) {
   );
 }
 
+export function ChevronsDownIcon({ size = 16, className }: IconProps) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="m7 6 5 5 5-5" className="scroll-chevron-top" />
+      <path d="m7 13 5 5 5-5" className="scroll-chevron-bottom" />
+    </svg>
+  );
+}
+

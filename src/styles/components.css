@@ -96,6 +96,132 @@
   right: 20px;
 }
 
+.scroll-hint {
+  z-index: 48;
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 16px;
+  border-radius: 9999px;
+  border: 1px solid var(--gold);
+  background: var(--wine);
+  color: var(--primary-foreground);
+  font: 500 10px / 1 var(--font-body);
+  letter-spacing: 0.22em;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
+  animation: scroll-hint-enter 0.8s ease-out;
+  transition: opacity 0.45s ease, transform 0.45s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+@supports (color: color-mix(in lab, red, red)) {
+  .scroll-hint {
+    border-color: color-mix(in oklch, var(--gold) 70%, transparent);
+    background: color-mix(in oklch, var(--wine) 86%, transparent);
+    box-shadow:
+      0 10px 26px color-mix(in oklch, var(--wine) 35%, transparent),
+      0 0 0 1px color-mix(in oklch, var(--gold) 18%, transparent);
+    backdrop-filter: blur(8px);
+  }
+}
+
+.scroll-hint:hover {
+  background: var(--primary);
+}
+
+.scroll-hint-hidden {
+  animation: none;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 12px);
+}
+
+.scroll-cue-capsule {
+  width: 12px;
+  height: 19px;
+  border-radius: 9999px;
+  border: 1.4px solid var(--gold);
+  display: inline-flex;
+  justify-content: center;
+  padding-top: 3px;
+  flex-shrink: 0;
+}
+
+.scroll-cue-dot {
+  width: 3px;
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--primary-foreground);
+  display: block;
+  animation: scroll-dot-glide 1.7s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.scroll-hint-label {
+  padding-left: 1px;
+}
+
+.scroll-hint-arrow {
+  color: var(--gold);
+  flex-shrink: 0;
+  animation: scroll-bob 1.7s ease-in-out infinite;
+}
+
+.scroll-chevron-top {
+  animation: chevron-cascade 1.7s ease-in-out infinite;
+}
+
+.scroll-chevron-bottom {
+  animation: chevron-cascade 1.7s ease-in-out infinite 0.22s;
+}
+
+@keyframes scroll-hint-enter {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 14px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes scroll-dot-glide {
+  0% {
+    opacity: 0.2;
+    transform: translateY(0);
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+}
+
+@keyframes chevron-cascade {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes scroll-bob {
+  0%, 100% {
+    transform: translateY(-1px);
+  }
+  50% {
+    transform: translateY(2.5px);
+  }
+}
+
 /* 3. Invitation Pages & Artwork Slices */
 .invitation-pages {
   opacity: 0;
@@ -423,6 +549,13 @@
   }
   .invitation-effects {
     display: none;
+  }
+  .scroll-hint,
+  .scroll-cue-dot,
+  .scroll-hint-arrow,
+  .scroll-chevron-top,
+  .scroll-chevron-bottom {
+    animation: none;
   }
 }
 

@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Envelope from "@/components/invitation/Envelope";
 import InvitationCard from "@/components/invitation/InvitationCard";
 import SaveDate from "@/components/invitation/SaveDate";
+import ScrollHint from "@/components/invitation/ScrollHint";
 import Countdown from "@/components/sections/Countdown";
 import Venue from "@/components/sections/Venue";
 import PageAnimations from "@/components/animations/PageAnimations";
@@ -77,7 +78,7 @@ export default function Home() {
           aria-label="Invited by, welcoming families, and closing note"
         >
           <InvitationCard
-            src="/images/invitation/Last%20Page.webp"
+            src="/images/invitation/last-page.webp"
             alt="Cordially invited by, welcoming you, awaiting your gracious presence, and warm wishes from the Pandey and Gupta families"
             boundaries={[0, 29, 56, 100]}
             width={765}
@@ -86,7 +87,8 @@ export default function Home() {
         </section>
       </div>
 
-      {/* 3. Atmospheric Petals and Sparkles */}
+      {/* 3. Scroll Cue & Atmospheric Petals and Sparkles */}
+      <ScrollHint visible={isFading || stage === "invitation"} />
       <PageAnimations />
     </main>
   );
