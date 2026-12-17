@@ -115,7 +115,7 @@
 }
 
 .second-art-page {
-  aspect-ratio: 1056 / 3903;
+  aspect-ratio: 528 / 1952;
 }
 
 .last-art-page {
@@ -148,6 +148,51 @@
   position: absolute;
 }
 
+/* 4. Save the Date Section (positioned cleanly below "FOR THE WEDDING CELEBRATION") */
+.art-save-date {
+  text-align: center;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1.2cqw;
+  width: 88%;
+  height: 4.8%;
+  display: flex;
+  position: absolute;
+  top: 46%;
+  left: 6%;
+}
+
+.save-date-days {
+  font: 600 8cqw / 1.08 var(--font-display);
+  color: var(--wine);
+  letter-spacing: 0.03em;
+  font-variant-numeric: lining-nums;
+  margin: 0;
+}
+
+.save-date-year-row {
+  justify-content: center;
+  align-items: center;
+  gap: 2.6cqw;
+  width: 48%;
+  display: flex;
+}
+
+.save-date-rule {
+  background: var(--gold);
+  opacity: 0.6;
+  flex: 1;
+  height: 1px;
+}
+
+.save-date-year {
+  font: 600 4.4cqw / 1 var(--font-numbers);
+  color: var(--primary);
+  letter-spacing: 0.24em;
+  font-variant-numeric: lining-nums;
+}
+
 /* 5. Countdown Section */
 .art-countdown {
   text-align: center;
@@ -158,7 +203,7 @@
   height: 7.4%;
   display: flex;
   position: absolute;
-  top: 49%;
+  top: 51.6%;
   left: 5%;
 }
 
@@ -209,17 +254,17 @@
   font-size: 1.9cqw;
 }
 
-/* 6. Venue Map Hotspot (aligned over the baked-in button on Page 2) */
+/* 6. Venue Map Hotspot (aligned over the baked-in button at the bottom of Page 2) */
 .art-map-hotspot {
   z-index: 5;
   cursor: pointer;
   background: transparent;
   border-radius: 4px;
   width: 54%;
-  height: 3.3%;
+  height: 4%;
   display: block;
   position: absolute;
-  top: 49%;
+  top: 95%;
   left: 23%;
 }
 

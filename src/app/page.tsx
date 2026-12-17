@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Envelope from "@/components/invitation/Envelope";
 import InvitationCard from "@/components/invitation/InvitationCard";
+import SaveDate from "@/components/invitation/SaveDate";
 import Countdown from "@/components/sections/Countdown";
 import Venue from "@/components/sections/Venue";
 import PageAnimations from "@/components/animations/PageAnimations";
@@ -51,20 +52,21 @@ export default function Home() {
             alt="Wedding invitation for Ananta and Shantanu; save the date and schedule of events for 1 and 2 February 2027"
             boundaries={[0, 35, 49, 61, 79, 100]}
           />
+          <SaveDate />
           <Countdown />
         </section>
 
-        {/* Page 2: Venue details, map link, and wardrobe planner */}
+        {/* Page 2: Wardrobe planner and venue details with map link */}
         <section
           className="invitation-art-page second-art-page"
-          aria-label="Venue and wardrobe planner"
+          aria-label="Wardrobe planner and venue"
         >
           <InvitationCard
             src="/images/invitation/invitation-two-hq.webp"
-            alt="Vetiver Grand, Katni-Rewa Highway Road, Jabalpur, with wardrobe suggestions for Carnival Haldi, Sangeet, and Wedding"
-            boundaries={[0, 28, 54, 78, 100]}
-            width={1056}
-            height={3903}
+            alt="Wardrobe suggestions for Carnival Haldi, Sangeet, and Wedding, followed by venue details at Vetiver Grand, Katni-Rewa Highway Road, Jabalpur"
+            boundaries={[0, 24, 47.5, 74, 100]}
+            width={528}
+            height={1952}
           />
           <Venue />
         </section>
